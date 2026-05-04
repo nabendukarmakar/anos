@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Add Todo</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 14px; }
+      label { display:block; margin:10px 0 4px; }
+      input, textarea, select, button { width:100%; box-sizing:border-box; padding:8px; }
+      button { margin-top:14px; }
+    </style>
+  </head>
+  <body>
+    <h3>Add a todo</h3>
+    <form id="todo-form">
+      <label for="title">What do you need to do?</label>
+      <input id="title" required placeholder="Task title" />
+
+      <label for="details">Any details?</label>
+      <textarea id="details" rows="3" placeholder="Optional notes"></textarea>
+
+      <label for="dueDate">Due date</label>
+      <input id="dueDate" type="date" />
+
+      <label for="priority">Priority</label>
+      <select id="priority">
+        <option value="high">High</option>
+        <option value="medium" selected>Medium</option>
+        <option value="low">Low</option>
+      </select>
+
+      <button type="submit">Add Todo</button>
+    </form>
+
+    <script>
+      const form = document.getElementById('todo-form');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await window.todoApp.addTodo({
+          title: document.getElementById('title').value.trim(),
+          details: document.getElementById('details').value.trim(),
+          dueDate: document.getElementById('dueDate').value,
+          priority: document.getElementById('priority').value,
+        });
+      });
+    </script>
+  </body>
+</html>
