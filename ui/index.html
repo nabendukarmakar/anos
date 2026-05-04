@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo Tracker</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background:#f5f7fb; }
+      h1 { margin-top:0; }
+      .hint { color:#444; margin-bottom: 18px; }
+      ul { list-style:none; padding:0; margin:0; }
+      li { background:white; border-radius:8px; padding:12px; margin-bottom:10px; box-shadow:0 1px 4px rgba(0,0,0,0.08); }
+      .done { opacity:0.6; text-decoration:line-through; }
+      .meta { color:#666; font-size:12px; margin-top:6px; }
+      .empty { color:#666; }
+    </style>
+  </head>
+  <body>
+    <h1>Todo Tracker</h1>
+    <div class="hint">Press <strong>Ctrl + Alt + Space</strong> to add a todo from anywhere.</div>
+    <ul id="todos"></ul>
+    <div id="empty" class="empty" style="display:none;">No todos yet.</div>
+
+    <script>
+      const todosEl = document.getElementById('todos');
+      const emptyEl = document.getElementById('empty');
+
+      function render(todos) {
+        todosEl.innerHTML = '';
+        emptyEl.style.display = todos.length ? 'none' : 'block';
+
+        todos.forEach((todo) => {
+          const li = document.createElement('li');
+          li.className = todo.done ? 'done' : '';
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = todo.done;
+          checkbox.addEventListener('change', async () => {
+            const updated = await window.todoApp.toggleTodo(todo.id);
+            render(updated);
+          });
+
+          const title = document.createElement('span');
+          title.textContent = ' ' + todo.title;
+
+          const meta = document.createElement('div');
+          meta.className = 'meta';
+          meta.textContent = `Priority: ${todo.priority.toUpperCase()}${todo.dueDate ? ` | Due: ${todo.dueDate}` : ''}`;
+
+          li.appendChild(checkbox);
+          li.appendChild(title);
+          if (todo.details) {
+            const details = document.createElement('div');
+            details.textContent = todo.details;
+            li.appendChild(details);
+          }
+          li.appendChild(meta);
+          todosEl.appendChild(li);
+        });
+      }
+
+      window.todoApp.getTodos().then(render);
+      window.todoApp.onTodosUpdated(render);
+    </script>
+  </body>
+</html>

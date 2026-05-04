@@ -1,24 +1,28 @@
 {
   "name": "anos",
   "version": "0.0.1",
-  "description": "A tiny javascript age calculator.",
-  "main": "anos.js",
+  "description": "Electron todo tracker with global shortcut capture",
+  "main": "main.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "electron .",
+    "test": "echo \"No tests configured\""
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/nabendukarmakar/anos.git"
   },
   "keywords": [
-    "javascript",
-    "age calculator",
-    "dates"
+    "electron",
+    "todo",
+    "productivity"
   ],
   "author": "Nabendu Karmakar (hello@nabendukarmakar.com)",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/nabendukarmakar/anos/issues"
   },
-  "homepage": "https://github.com/nabendukarmakar/anos#readme"
+  "homepage": "https://github.com/nabendukarmakar/anos#readme",
+  "devDependencies": {
+    "electron": "^31.0.0"
+  }
 }
